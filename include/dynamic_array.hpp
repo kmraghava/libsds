@@ -1,6 +1,6 @@
 
-#ifndef __sds_array_hpp
-#define __sds_array_hpp
+#ifndef __sds_dynamic_array_hpp
+#define __sds_dynamic_array_hpp
 
 #include <stdexcept>
 
@@ -8,10 +8,10 @@
 namespace sds
 {
     template <typename T>
-    class array
+    class dynamic_array
     {
         public:
-            array ()
+            dynamic_array ()
                 : m_members(NULL),
                   m_capacity(0),
                   m_size(0)
@@ -19,7 +19,7 @@ namespace sds
                 reserve(initial_capacity);
             }
 
-            array (long capacity)
+            dynamic_array (long capacity)
                 : m_members(NULL),
                   m_capacity(0),
                   m_size(0)
@@ -27,7 +27,7 @@ namespace sds
                 reserve(capacity);
             }
 
-            array (const T &member, long count = 1)
+            dynamic_array (const T &member, long count = 1)
                 : m_members(NULL),
                   m_capacity(0),
                   m_size(0)
@@ -43,7 +43,7 @@ namespace sds
                 m_size = count;
             }
 
-            array (const array &other)
+            dynamic_array (const dynamic_array &other)
                 : m_members(NULL),
                   m_capacity(0),
                   m_size(0)
@@ -51,18 +51,18 @@ namespace sds
                 *this = other;
             }
 
-            array (array &&other)
+            dynamic_array (dynamic_array &&other)
             {
                 move_from(other);
             }
 
-            ~array ()
+            ~dynamic_array ()
             {
                 if (m_members)
                     delete[] m_members;
             }
 
-            array& operator= (const array &other)
+            dynamic_array& operator= (const dynamic_array &other)
             {
                 reserve(other.m_capacity, true);
 
@@ -74,13 +74,13 @@ namespace sds
                 return *this;
             }
 
-            array& operator= (array &&other)
+            dynamic_array& operator= (dynamic_array &&other)
             {
                 move_from(other);
                 return *this;
             }
 
-            void move_from (array &other)
+            void move_from (dynamic_array &other)
             {
                 if (m_members)
                     delete[] m_members;
@@ -97,7 +97,7 @@ namespace sds
             T& operator[] (long index)
             {
                 if (index < 0 || index >= m_size)
-                    throw std::out_of_range("index must be < array size");
+                    throw std::out_of_range("index must be < dynamic_array size");
 
                 return m_members[index];
             }
@@ -206,4 +206,4 @@ namespace sds
     };
 }
 
-#endif /* __sds_array_hpp */
+#endif /* __sds_dynamic_array_hpp */
